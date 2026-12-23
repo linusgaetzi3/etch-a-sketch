@@ -18,7 +18,7 @@ function populateBoard(size) {
 populateBoard(16)
 
 function changeSize(input) {
-    if (input >= 2 && input <= 20) {
+    if (input >= 2 && input <= 200) {
         populateBoard(input)
     } else {
         console.log("too many squares")
@@ -35,7 +35,11 @@ function colorSquare(){
     this.style.backgroundColor = randomRgb()
 }
 
-
+function resetBoard(){
+    let board = document.querySelector(".board")
+    let squares = board.querySelectorAll("div")
+    squares.forEach((div) => div.style.backgroundColor = "white");
+}
 
 
 
