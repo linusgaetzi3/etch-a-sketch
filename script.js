@@ -9,7 +9,7 @@ function populateBoard(size) {
 
     for (let i = 0; i < amount; i++) {
         let square = document.createElement("div")
-        square.addEventListener("mouseover", randomRgb)
+        square.addEventListener("mouseover", colorSquare)
         square.style.backgroundColor = "white"
         board.insertAdjacentElement("beforeend", square)
     }
@@ -26,10 +26,13 @@ function changeSize(input) {
 }
 
 function randomRgb(){
-    let rgb1 = Math.floor(Math.random() * 255)
-    let rgb2 = Math.floor(Math.random() * 255)
-    let rgb3 = Math.floor(Math.random() * 255)
+    let rgb1 = Math.floor(Math.random() * 256)
+    let rgb2 = Math.floor(Math.random() * 256)
+    let rgb3 = Math.floor(Math.random() * 256)
     return `rgb(${rgb1},${rgb2},${rgb3})`
+}
+function colorSquare(){
+    this.style.backgroundColor = randomRgb()
 }
 
 
